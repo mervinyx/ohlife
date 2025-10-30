@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}我的日记 · OhLife{% endblock %}
+
+{% block content %}
+  <section>
+    <h1>我的日记</h1>
+    <p>今天是 {{ today|date:"Y 年 n 月 j 日" }}。直接回复每日提醒邮件即可新增记录。</p>
+  </section>
+
+  {% if has_entries %}
+    {% for entry in entries %}
+      <article style="background: #ffffff; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+        <header style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem;">
+          <h2 style="margin: 0; font-size: 1.3rem;">{{ entry.entry_date|date:"Y-m-d" }}</h2>
+          <span style="color: #64748b; font-size: 0.875rem;">创建于 {{ entry.created_at|date:"Y-m-d H:i" }}</span>
+        </header>
+        <div style="white-space: pre-wrap; line-height: 1.6;">{{ entry.content }}</div>
+        {% if entry.sent_prompt_at %}
+          <p style="margin-top: 1rem; color: #0ea5e9; font-size: 0.875rem;">提醒邮件发送时间：{{ entry.sent_prompt_at|date:"Y-m-d H:i" }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+
+    {% if is_paginated %}
+      <nav style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+        {% if page_obj.has_previous %}
+          <a class="button-link" href="?page={{ page_obj.previous_page_number }}">上一页</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        <span>第 {{ page_obj.number }} / {{ page_obj.paginator.num_pages }} 页</span>
+        {% if page_obj.has_next %}
+          <a class="button-link" href="?page={{ page_obj.next_page_number }}">下一页</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <section style="background: #e0f2fe; border-radius: 10px; padding: 2rem; margin-top: 2rem;">
+      <h2>还没有日记</h2>
+      <p>等待系统给你发送的提醒邮件，直接回复即可生成第一篇日记。</p>
+    </section>
+  {% endif %}
+{% endblock %}
+

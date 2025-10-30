@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}登录 · OhLife{% endblock %}
+
+{% block content %}
+  <section style="max-width: 420px; margin: 3rem auto; background: #ffffff; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);">
+    <h1 style="margin-top: 0;">欢迎回来</h1>
+    <p style="color: #64748b;">使用管理员创建的账号登录，即可查看和管理你的日记。</p>
+
+    {% if form.errors %}
+      <div style="background: #fee2e2; color: #b91c1c; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+        用户名或密码不正确，请重试。
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div>
+          <label for="id_username">邮箱 / 用户名</label>
+          <input id="id_username" name="username" type="text" value="{{ form.username.value|default:'' }}" autofocus style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5f5; border-radius: 6px;" />
+        </div>
+        <div>
+          <label for="id_password">密码</label>
+          <input id="id_password" name="password" type="password" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5f5; border-radius: 6px;" />
+        </div>
+        <button type="submit" class="button-link" style="border: none; cursor: pointer; text-align: center;">登录</button>
+      </div>
+      <input type="hidden" name="next" value="{{ next|default:request.GET.next|default:'/entries/' }}" />
+    </form>
+  </section>
+{% endblock %}
+
